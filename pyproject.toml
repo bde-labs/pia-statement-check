@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pia-statement-check"
+version = "0.1.0"
+description = "Offline checker that recomputes Social Security AIME, PIA, claim-month benefit and earnings-test withholding from SSA tables."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["social-security", "pia", "aime", "retirement", "benefits", "calculator", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business :: Financial",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+pia-statement-check = "pia_statement_check.cli:main_cli"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/pia-statement-check"
+Repository = "https://github.com/bde-labs/pia-statement-check"
+Issues = "https://github.com/bde-labs/pia-statement-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["pia_statement_check*"]
+
+[tool.setuptools.package-data]
+pia_statement_check = ["tables.json"]
